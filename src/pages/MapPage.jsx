@@ -1,8 +1,19 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import MapView from '../components/MapView'
 import parking from '../assets/public_parking.json'
+import { useLocation } from 'react-router-dom'
 const MapPage = () => {
+  const [input, setInput] = useState('')
   const [q, setQ] = useState('')
+  const [selectedSpot, setSelectedSpot] = useState(null)
+  const {state} = useLocation()
+
+  useEffect(() => {
+    if(state?.selectedSpot) {
+      selectedSpot(state.selectedSpot)
+    }
+  }, [state?.selectedSpot])
+
 
   const filtered = useMemo(() => {
     const keyword = q.trim()
@@ -14,10 +25,28 @@ const MapPage = () => {
         (x.name + " " + x.detail)
           .toLowerCase()
           .includes(keyword.toLowerCase())
-      )
-
-
+      ).slice(0, 50)
   }, [q])
+
+  const isSameSpot = (a, b) => {
+    a?.name == b?.name &&
+      a?.lat == b?.lat &&
+      a?.lng == b?.lng
+  }
+
+  const spotsToShow = useMemo(() => {
+    if (!selectedSpot) return filtered
+
+    if (filtered.some((f) => isSameSpot(f, selectedSpot))) {
+      return filtered
+    }
+    return [selectedSpot, ...filtered]
+  }, [filtered, selectedSpot])
+
+  const onClickSearch = () => {
+    setQ(input)
+    setInput('')
+  }
 
   return (
     <div className='grid gap-4 lg:h-[calc(100vh-2rem)] lg:grid-cols-[360px_minmax(0,1fr)]'>
@@ -27,7 +56,7 @@ const MapPage = () => {
           <p className='text-xs text-slate-500'>마커나 목록을 누르면 위치를 보여줘요</p>
         </div>
         <div className='grid h-[45vh]  lg:h-auto lg:flex-1'>
-          <MapView />
+          <MapView selectedSpot={selectedSpot} spots={spotsToShow} />
         </div>
       </section>
       <aside className='flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:order-first'>
@@ -50,7 +79,13 @@ const MapPage = () => {
         </div>
         <ul className="max-h-[60vh] flex-1 space-y-2 overflow-auto p-3 lg:max-h-none">
           {filtered.map((item, idx) => (
-            <li key={idx} className='cursor-pointer rounded-xl border border-slate-200 p-3 transition hover:border-slate-300 hover:bg-slate-50'>
+            <li
+              onClick={() => setSelectedSpot(item)}
+              key={idx}
+              className={`cursor-pointer rounded-xl border p-3 transition ${selectedSpot?.name === item.name
+                ? 'border-blue-500 bg-blue-50/60 ring-2 ring-blue-500/20'
+                : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                }`}>
               <div className='min-w-0'>
                 <div className='truncate text-sm font-semibold'>
                   {item.name}

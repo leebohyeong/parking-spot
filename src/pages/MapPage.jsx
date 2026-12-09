@@ -1,16 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import MapView from '../components/MapView'
-import parking from '../assets/public_parking.json'
+import parkingData from '../assets/public_parking.json'
 import { useLocation } from 'react-router-dom'
+import { useFavoritesContext } from '../contexts/FavoritesContext'
+import { isSameSpot } from '../hooks/useFavorites'
 const MapPage = () => {
   const [input, setInput] = useState('')
   const [q, setQ] = useState('')
   const [selectedSpot, setSelectedSpot] = useState(null)
-  const {state} = useLocation()
+
+  const { state } = useLocation()
+  const { toggle, isFavorite } = useFavoritesContext()
 
   useEffect(() => {
-    if(state?.selectedSpot) {
-      selectedSpot(state.selectedSpot)
+    if (state?.selectedSpot) {
+      setSelectedSpot(state.selectedSpot)
     }
   }, [state?.selectedSpot])
 
@@ -18,14 +22,16 @@ const MapPage = () => {
   const filtered = useMemo(() => {
     const keyword = q.trim()
 
-    if (!keyword) return parking.slice(0, 50)
+    if (!keyword) return parkingData.slice(0, 50)
 
-    return parking
+    return parkingData
       .filter((x) =>
         (x.name + " " + x.detail)
           .toLowerCase()
           .includes(keyword.toLowerCase())
       ).slice(0, 50)
+
+
   }, [q])
 
   const isSameSpot = (a, b) => {
@@ -43,11 +49,11 @@ const MapPage = () => {
     return [selectedSpot, ...filtered]
   }, [filtered, selectedSpot])
 
+
   const onClickSearch = () => {
     setQ(input)
     setInput('')
   }
-
   return (
     <div className='grid gap-4 lg:h-[calc(100vh-2rem)] lg:grid-cols-[360px_minmax(0,1fr)]'>
       <section className='flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm'>
@@ -63,7 +69,7 @@ const MapPage = () => {
         <div className='px-5 pt-4'>
           <h2 className='text-base font-bold'>서울 공영 주차장</h2>
           <p className='mt-1 text-xs text-slate-500'>
-            전체 {parking.length.toLocaleString()}건 중
+            전체 {parkingData.length.toLocaleString()}건 중
             <b className='text-blue-600'>
               {filtered.length}
             </b>
@@ -72,10 +78,14 @@ const MapPage = () => {
         </div>
         <div className='flex gap-2 border-b border-slate-100 px-5 py-3'>
           <input type="text"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
+            value={input}
+            onKeyDown={(e) => e.key === 'Enter' && onClickSearch()}
+            onChange={(e) => {
+              setInput(e.target.value)
+              setQ(e.target.value)     // 칠 때마다 바로 검색
+            }}
             placeholder='장소나 이름을 검색하세요' className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10" />
-          <button className="shrink-0 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700">검색</button>
+          <button className="shrink-0 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700" onClick={onClickSearch}>검색</button>
         </div>
         <ul className="max-h-[60vh] flex-1 space-y-2 overflow-auto p-3 lg:max-h-none">
           {filtered.map((item, idx) => (
@@ -108,7 +118,15 @@ const MapPage = () => {
                   )}
                 </div>
               </div>
-              <span>0.{idx}km</span>
+              <span
+                onClick={(e) => { e.stopPropagation(); toggle(item); }}
+                className={`flex h-8 w-8 shrink-0 cursor-pointer select-none items-center justify-center rounded-full text-lg transition hover:bg-rose-50 ${isFavorite(item) ? 'text-rose-500' : 'text-slate-300 hover:text-rose-400'
+                  }`}
+                role="button"
+                aria-label={isFavorite(item) ? '즐겨찾기 해제' : '즐겨찾기 추가'}
+              >
+                {isFavorite(item) ? '❤' : '♡'}
+              </span>
             </li>
           ))}
 

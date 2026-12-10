@@ -2,13 +2,24 @@ import React, { useEffect, useRef } from 'react'
 import useKakaoLoader from '../hooks/useKakaoLoader'
 import { useFavoritesContext } from '../contexts/FavoritesContext'
 
+export const getDirectionUrl=(spot)=>
+  `https://map.kakao.com/link/to/${encodeURIComponent(spot.name)},${spot.lat},${spot.lng}`
+
 const makeInfoHtml = (spot,fav)=>`
-        <div class="p-2 min-w-[160px]">
-            <div class="font-semibold text-sm">
+        <div class="p-3 min-w-[320px] min-h-[140px] overflow-hidden">
+            <div class="font-semibold text-ls">
             ${fav?  '❤' : '♡'}
             ${spot.name}</div>
-            <div class="text-xs text-slate-500 mt-1">${spot.detail || '-'}</div>
-            <div class="text-xs text-slate-500">${spot.phone || '-'}</div>
+            <div class="text-xs text-slate-500 pt-1 overflow-hidden text-ellipsis whitespace-nowrap">${spot.address || '-'}</div>
+            <div class="text-xs text-slate-500 py-2 text-[11px]">
+              <span class="inline-block p-1 rounded bg-gray-400 text-white">${spot.feeType || '-'}</span>
+              <span class="inline-block p-1 rounded bg-gray-400 text-white">${spot.weekday || '-'}</span>
+              <span class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.weekday || '-'}</span>
+              <span class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.addMinutes || '-'}${spot.addFee || '-'}</span>
+            </div>
+            <a href=${getDirectionUrl(spot)} target="_blank" rel="noreferror"
+            class="inline-block rounded bg-yellow-300 p-1.5 text-xs font-semibold text-slate-900"
+            >길찾기</a>
         </div>
 `
 

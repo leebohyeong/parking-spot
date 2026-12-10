@@ -14,7 +14,7 @@ const FavoritesPage = () => {
           <li key={i} 
            className="rounded-xl bg-slate-50 p-4"
           >
-            <div className='flex items-start justify-between h-10 font-bold'>
+            <div className='flex items-start justify-between font-bold'>
               {f.name}
               <button
               className='cursor-pointer' 
@@ -23,11 +23,10 @@ const FavoritesPage = () => {
             </div>
             <div className='flex flex-col gap-0.5 p-1'>
               <p className='text-gray-600'>{f.address}</p>
-              <p className='flex justify-center text-gray-600'>
-                <span>{f.feeType}</span>
-                <span>{f.type}</span>
-                <span>{f.weekday}</span>
-                <span>{f.addMinutes}</span>
+              <p className='flex gap-1 text-gray-600 py-1'>
+                <span className='inline-block p-1 rounded bg-gray-400 text-white'>{f.feeType}</span>
+                <span className='inline-block p-1 rounded bg-gray-400 text-white'>{f.type}</span>
+                <span className='inline-block p-1 rounded bg-gray-400 text-white'>{f.weekday}</span>
               </p>
             </div>
             <Link 

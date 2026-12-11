@@ -11,15 +11,18 @@ const makeInfoHtml = (spot,fav)=>`
             ${fav?  '❤' : '♡'}
             ${spot.name}</div>
             <div class="text-xs text-slate-500 pt-1 overflow-hidden text-ellipsis whitespace-nowrap">${spot.address || '-'}</div>
-            <div class="text-xs text-slate-500 py-2 text-[11px]">
-              <span class="inline-block p-1 rounded bg-gray-400 text-white">${spot.feeType || '-'}</span>
-              <span class="inline-block p-1 rounded bg-gray-400 text-white">${spot.weekday || '-'}</span>
-              <span class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.weekday || '-'}</span>
-              <span class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.addMinutes || '-'}분 ${spot.addFee || '-'}원</span>
-            </div>
-            <a href=${getDirectionUrl(spot)} target="_blank" rel="noreferror"
-            class="inline-block rounded bg-yellow-300 p-1.5 text-xs font-semibold text-slate-900"
-            >길찾기</a>
+            <ul class="text-xs text-slate-500 py-2 text-[11px]">
+              <li class="inline-block p-1 rounded bg-gray-400 text-white">${spot.feeType || '-'}</li>
+              <li class="inline-block p-1 rounded bg-gray-400 text-white">${spot.weekday || '-'}</li>
+              <li class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.weekday || '-'}</li>
+              <li class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.addMinutes || '-'}분 ${spot.addFee || '-'}원</li>
+            </ul>
+            <p class="text-right">
+              <a href=${getDirectionUrl(spot)} target="_blank" rel="noreferror"
+              class="inline-block m-auto rounded bg-yellow-300 p-1.5 text-xs font-semibold text-slate-900"
+              >길찾기</a>
+            </p>
+            
         </div>
 `
 

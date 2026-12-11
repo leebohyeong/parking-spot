@@ -12,7 +12,7 @@ const FavoritesPage = () => {
 
         {favorites.map((f, i) => (
           <li key={i} 
-           className="rounded-xl bg-slate-50 p-4"
+           className="flex flex-col gap-2 rounded-xl bg-slate-50 p-4"
           >
             <div className='flex items-start justify-between font-bold'>
               {f.name}
@@ -23,14 +23,14 @@ const FavoritesPage = () => {
             </div>
             <div className='flex flex-col gap-0.5 p-1'>
               <p className='text-gray-600'>{f.address}</p>
-              <p className='flex gap-1 text-gray-600 py-1'>
-                <span className='inline-block p-1 rounded bg-gray-400 text-white'>{f.feeType}</span>
-                <span className='inline-block p-1 rounded bg-gray-400 text-white'>{f.type}</span>
-                <span className='inline-block p-1 rounded bg-gray-400 text-white'>{f.weekday}</span>
+              <p className='flex gap-1 text-gray-600 py-1 text-xs text-white'>
+                <span className='inline-block p-1 rounded bg-gray-400 '>{f.feeType}</span>
+                <span className='inline-block p-1 rounded bg-gray-400 '>{f.type}</span>
+                <span className='inline-block p-1 rounded bg-gray-400'>{f.weekday}</span>
               </p>
             </div>
             <Link 
-            className='block p-2 rounded-lg bg-slate-200 text-center text-xs'
+            className='block p-2 rounded-lg bg-blue-700 text-center text-xs text-white'
             to="/map" 
             state={{ selectedSpot: f }}
             >지도에서 보기</Link>

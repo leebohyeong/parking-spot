@@ -15,7 +15,7 @@ const makeInfoHtml = (spot,fav)=>`
               <span class="inline-block p-1 rounded bg-gray-400 text-white">${spot.feeType || '-'}</span>
               <span class="inline-block p-1 rounded bg-gray-400 text-white">${spot.weekday || '-'}</span>
               <span class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.weekday || '-'}</span>
-              <span class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.addMinutes || '-'}${spot.addFee || '-'}</span>
+              <span class='inline-block p-1 rounded bg-gray-400 text-white'>평일 ${spot.addMinutes || '-'}분 ${spot.addFee || '-'}원</span>
             </div>
             <a href=${getDirectionUrl(spot)} target="_blank" rel="noreferror"
             class="inline-block rounded bg-yellow-300 p-1.5 text-xs font-semibold text-slate-900"
@@ -38,8 +38,8 @@ const MapView = ({ selectedSpot, spots = [] }) => {
     const { kakao } = window
 
     mapInstanceRef.current = new window.kakao.maps.Map(mapRef.current, {
-      center: new kakao.maps.LatLng(37.2636, 127.0286),
-      level: 7
+      center: new kakao.maps.LatLng(37.4946, 127.0586),
+      level: 6
     })
 
     infoRef.current = new window.kakao.maps.InfoWindow({
